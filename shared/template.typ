@@ -1,5 +1,21 @@
 #import "references.typ": *
 
+// Поля и оформление служебных страниц технического задания.
+#let administrative-page(foreground: none, body) = page(
+    header: none,
+    footer: none,
+    margin: (
+        left: 20mm,
+        right: 10mm,
+        top: 25mm,
+        bottom: 15mm,
+    ),
+    foreground: foreground,
+)[
+    #set align(center)
+    #body
+]
+
 #let template(cfg: none, appendix: none, source-scope: "common", body) = {
     assert(cfg != none)
     assert(cfg.project != none)
@@ -118,19 +134,7 @@
             #cfg.city #cfg.year
         ]
 
-        page(
-            header: none,
-            footer: none,
-            margin: (
-                left: 20mm,
-                right: 10mm,
-                top: 25mm,
-                bottom: 15mm,
-            ),
-            foreground: storage_table
-        )[
-            #set align(center)
-
+        administrative-page(foreground: storage_table)[
             #grid(
                 columns: (1fr),
                 row-gutter: 1fr,
@@ -174,19 +178,7 @@
             #cfg.year
         ]
 
-        page(
-            header: none,
-            footer: none,
-            margin: (
-                left: 20mm,
-                right: 10mm,
-                top: 25mm,
-                bottom: 15mm,
-            ),
-            foreground: storage_table
-        )[
-            #set align(center)
-
+        administrative-page(foreground: storage_table)[
             #grid(
                 columns: (1fr),
                 row-gutter: 1fr,
@@ -197,7 +189,7 @@
         ]
     }
 
-    let list_registraion_changes = {
+    let change_registration_page = {
 
         let list_name = [
             #set text(size: 14pt, weight: "bold")
@@ -281,18 +273,7 @@
             )
         )
 
-        page(
-            header: none,
-            footer: none,
-            margin: (
-                left: 20mm,
-                right: 10mm,
-                top: 25mm,
-                bottom: 15mm,
-            ),
-        )[
-            #set align(center)
-
+        administrative-page[
             #grid(
                 columns: (1fr),
                 row-gutter: 1fr,
@@ -358,14 +339,14 @@
             leading: 0.65em,
         )
 
-        // List style
+        // Маркированный список
         set list(
             indent: 2em,
             spacing: 0.65em,
             marker: "-"
         )
 
-        // Enumerated list style
+        // Нумерованный список
         set enum(
             indent: 2em,
             spacing: 0.65em,
@@ -412,7 +393,7 @@
 
         body
 
-        // Sources
+        // Список источников
         heading(numbering: none)[#text(upper("Список использованных источников"))]
         bibliography(scope: source-scope)
 
@@ -430,7 +411,7 @@
     approval_page
     title_page
     outline_and_normal_pages
-    list_registraion_changes
+    change_registration_page
 }
 
 #let req(id, title, body) = block(breakable: false, above: 0.7em, below: 0.6em)[*#id. #title.* #body]
